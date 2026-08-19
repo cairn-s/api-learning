@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+import pandas as pd
 
 app = FastAPI() #Instance
 
@@ -9,11 +10,14 @@ global_surveys = []
 
 @app.get("/") # Insert URL, localhost:8000
 def read_root():
+    df = pd.read.csv("./students_performance.csv", delimiter=',')
+    #Convert dataframe to JSON
+    data_json = df.head(5).to_dict(orient="records")
     '''
     Test URL
     '''
     #Return a JSON
-    return {"Hello" : "World"}
+    return {"Hello" : "World", "data" : data_json}
 
 
 @app.get("/surveys") # URL : localhost:800/surveys
