@@ -10,7 +10,7 @@ global_surveys = []
 
 @app.get("/") # Insert URL, localhost:8000
 def read_root():
-    df = pd.read.csv("./students_performance.csv", delimiter=',')
+    df = pd.read_csv("./students_performance.csv", delimiter=',')
     #Convert dataframe to JSON
     data_json = df.head(5).to_dict(orient="records")
     '''
